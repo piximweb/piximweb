@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pixim UI Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+   <div class="toggle-container">
+    <button id="themeToggle" style="background:none; border:none; font-size: 1.5rem; cursor: pointer;">☀️</button>
+  </div>
+  <h1 class="pixim-title">Pixim UI Projects</h1>
+  <div class="projects" id="projectList"></div>
+  <script src="script.js"></script>
+  <script>
+    fetch("data/ui-projects.json")
+      .then(res => res.json())
+      .then(projects => {
+        const container = document.getElementById("projectList");
+        projects.forEach(project => {
+          container.insertAdjacentHTML("beforeend", `
+            <div class="card">
+              <h3>${project.title}</h3>
+              <p>${project.desc}</p>
+              <a href="${project.zip}" download>⬇️ Download</a>
+            </div>
+          `);
+        });
+      })
+      .catch(() => {
+        document.getElementById("projectList").innerHTML = "<p style='text-align:center;'>Failed to load projects.</p>";
+      });
+  </script>
+</body>
+</html>

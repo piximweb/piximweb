@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pixim Frontend Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 🌗 Theme Toggle Button -->
+  <div class="toggle-container">
+    <button id="themeToggle" style="background:none; border:none; font-size: 1.5rem; cursor: pointer;">☀️</button>
+  </div>
+
+  <h1 class="pixim-title">Pixim Frontend Projects</h1>
+
+  <div class="projects" id="frontendList"></div>
+
+  <!-- 🔄 Load project data -->
+  <script>
+  fetch("data/frontend-projects.json")
+    .then(res => res.json())
+    .then(projects => {
+      const box = document.getElementById("frontendList");
+      projects.forEach(project => {
+        box.insertAdjacentHTML("beforeend", `
+          <div class="card">
+            <h3>${project.title}</h3>
+            <p>${project.desc}</p>
+            ${project.demo ? `<a href="${project.demo}" target="_blank">🚀 Live Demo</a>` : ""}
+          </div>
+        `);
+      });
+    })
+    .catch(() => {
+      document.getElementById("frontendList").innerHTML = "<p style='text-align:center;'>Failed to load projects.</p>";
+    });
+  </script>
+
+  <!-- 🌓 Theme toggle logic (VERY IMPORTANT) -->
+  <script src="script.js"></script>
+</body>
+</html>
