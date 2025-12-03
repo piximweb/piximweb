@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Glass Login Form",
+    "desc": "A clean glass UI form with dark/light toggle",
+    "zip": "ui-projects/glass-login.zip"
+  },
+  {
+    "title": "Live Theme Customizer (CSS Only)",
+    "desc": "Switch between 3 stunning themes using pure CSS. No JavaScript used. Fully responsive and glowing!",
+    "zip": "ui-projects/theme-customizer.zip"
+  },
+  {
+    "title": "Animated Notes UI (HTML + CSS)",
+    "desc": "A responsive notes app UI where typing slides the input from left. Each note has a colorful background and a trash icon at bottom right. Pure HTML & CSS.",
+    "zip": "ui-projects/notes.zip"
+  },
+  {
+    "title": "Theme Switcher",
+    "desc": "Toggle light and dark mode with JS & CSS",
+    "zip": "ui-projects/theme-toggle.zip"
+  },
+  {
+    "title": "Live Character Counter",
+    "desc": "Track characters in real-time with warnings near limit",
+    "zip": "ui-projects/count.zip"
+  },
+{
+    "title": "landing page",
+    "desc": "landing page drop for evryone",
+    "zip": "ui-projects/landing.zip"
+  }
+]

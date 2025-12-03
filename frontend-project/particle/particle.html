@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Piximweb Particle Explosion</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: white;
+      font-family: Arial, sans-serif;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+    #textInput {
+  position: fixed;       /* fixed to viewport */
+  top: 40px;             /* some space from the top */
+  left: 50%;             /* center horizontally */
+  transform: translateX(-50%);
+  z-index: 1;
+  padding: 12px 24px;
+  font-size: 24px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  width: 320px;
+  max-width: 80vw;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  transition: background 0.3s ease;
+  box-sizing: border-box;
+}
+#textInput:focus {
+  background: rgba(255, 255, 255, 0.25);
+}
+  </style>
+</head>
+<body>
+
+<input id="textInput" type="text" placeholder="Enter your text and press Enter" maxlength="20" />
+
+<canvas id="canvas"></canvas>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const input = document.getElementById('textInput');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+  let mouse = { x: null, y: null, radius: 120 };
+  let currentText = "Piximweb";
+
+  // Mouse Events
+  window.addEventListener('mousemove', e => {
+    mouse.x = e.x;
+    mouse.y = e.y;
+  });
+  window.addEventListener('click', () => init(currentText));
+
+  // Touch Events
+  window.addEventListener('touchstart', e => {
+    let touch = e.touches[0];
+    mouse.x = touch.clientX;
+    mouse.y = touch.clientY;
+  });
+  window.addEventListener('touchmove', e => {
+    let touch = e.touches[0];
+    mouse.x = touch.clientX;
+    mouse.y = touch.clientY;
+  });
+  window.addEventListener('touchend', () => {
+    mouse.x = null;
+    mouse.y = null;
+  });
+
+  class Particle {
+    constructor(x, y, color) {
+      this.x = x;
+      this.y = y;
+      this.color = color;
+      this.size = 2;
+      this.baseX = x;
+      this.baseY = y;
+      this.density = Math.random() * 40 + 5;
+    }
+    draw() {
+      ctx.fillStyle = this.color;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.fill();
+    }
+    update() {
+      if (mouse.x === null || mouse.y === null) {
+        // Return smoothly to base position
+        if (this.x !== this.baseX) {
+          let dx = this.x - this.baseX;
+          this.x -= dx / 10;
+        }
+        if (this.y !== this.baseY) {
+          let dy = this.y - this.baseY;
+          this.y -= dy / 10;
+        }
+        return;
+      }
+
+      let dx = mouse.x - this.x;
+      let dy = mouse.y - this.y;
+      let distance = Math.sqrt(dx * dx + dy * dy);
+      let forceDirectionX = dx / distance;
+      let forceDirectionY = dy / distance;
+      let maxDistance = mouse.radius;
+      let force = (maxDistance - distance) / maxDistance;
+
+      if (distance < mouse.radius) {
+        this.x -= forceDirectionX * force * this.density;
+        this.y -= forceDirectionY * force * this.density;
+      } else {
+        // Return to base position
+        if (this.x !== this.baseX) {
+          let dx = this.x - this.baseX;
+          this.x -= dx / 10;
+        }
+        if (this.y !== this.baseY) {
+          let dy = this.y - this.baseY;
+          this.y -= dy / 10;
+        }
+      }
+    }
+  }
+
+  function init(text) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.font = "bold 150px Arial";
+    ctx.fillStyle = "white";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+    const textData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    particles = [];
+
+    for (let y = 0; y < canvas.height; y += 4) {
+      for (let x = 0; x < canvas.width; x += 4) {
+        const index = (y * canvas.width + x) * 4;
+        if (textData.data[index + 3] > 128) {
+          const color = `rgb(${textData.data[index]}, ${textData.data[index + 1]}, ${textData.data[index + 2]})`;
+          particles.push(new Particle(x, y, color));
+        }
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < particles.length; i++) {
+      particles[i].draw();
+      particles[i].update();
+    }
+    requestAnimationFrame(animate);
+  }
+
+  // Initialize first time with default text
+  init(currentText);
+  animate();
+
+  // Handle input enter event
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      if (input.value.trim() !== '') {
+        currentText = input.value.trim();
+        init(currentText);
+        input.value = '';
+      }
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    init(currentText);
+  });
+</script>
+
+</body>
+</html>

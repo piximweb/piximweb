@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Piximweb — Aesthetic Landing (Template)</title>
+<meta name="description" content="Minimal, aesthetic, mobile-first landing template. Replace images & text to personalize." />
+<!-- GSAP for smooth pro animations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+<style>
+  :root{
+    --bg-1: #060710;
+    --bg-2: #0b1220;
+    --fg: #eef6ff;
+    --muted: #9fb0c9;
+    --glass: rgba(255,255,255,0.04);
+    --accent: #7aa2ff;
+    --radius: 18px;
+    --maxw: 1100px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%; margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:var(--fg); background:linear-gradient(180deg,var(--bg-1),var(--bg-2)); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+  a{color:inherit}
+  button{font-family:inherit}
+
+  /* ---------------- Layout ---------------- */
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:20px; width:calc(100% - 36px); }
+  header{ position:fixed; inset:0 0 auto 0; z-index:70; display:flex; justify-content:flex-end; padding:14px 18px; pointer-events:none; }
+  .controls{ pointer-events:auto; display:flex; gap:10px; align-items:center; }
+
+  /* ---------- Intro / Tap to Start ---------- */
+  .intro{
+    position:fixed; inset:0; display:grid; place-items:center; z-index:80;
+    background: linear-gradient(180deg, rgba(2,6,12,0.86), rgba(2,6,12,0.96));
+    backdrop-filter: blur(6px);
+  }
+  .intro .card{
+    width:min(92vw,540px); padding:22px; border-radius:16px; background:var(--glass); text-align:center; border:1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  }
+  .intro h1{ margin:0; font-size:clamp(20px,4.6vw,36px); letter-spacing:.6px; font-weight:800; }
+  .intro p{ margin:10px 0 0; color:var(--muted); font-size:14px }
+
+  .start-btn{
+    margin-top:18px; padding:12px 18px; border-radius:999px; font-weight:800; cursor:pointer;
+    background:linear-gradient(90deg,var(--accent), #6df3d6); border:none; color:#041226;
+    box-shadow: 0 10px 30px rgba(122,162,255,0.18);
+  }
+
+  /* ---------- Hero ---------- */
+  main{ min-height:100dvh; display:grid; place-items:center; position:relative; z-index:10; }
+  .hero{ display:grid; grid-template-columns:1fr; gap:18px; align-items:center; width:100%; max-width:var(--maxw); padding:38px 18px; }
+  @media(min-width:880px){ .hero{ grid-template-columns: 1fr 480px; padding:58px 28px; gap:34px; } }
+
+  .hmeta{ display:flex; gap:10px; align-items:center; margin-bottom:6px; }
+  .badge{ padding:8px 12px; border-radius:999px; background: rgba(255,255,255,0.03); color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:1px; border:1px solid rgba(255,255,255,0.04); }
+
+  h1.title{ font-size:clamp(28px,7.5vw,64px); line-height:1; margin:0; font-weight:900; letter-spacing:.2px; }
+  p.lead{ color:var(--muted); margin:10px 0 0; font-size:clamp(14px,3.6vw,18px); max-width:60ch; }
+
+  /* CTA row */
+  .ctas{ display:flex; gap:12px; margin-top:16px; flex-wrap:wrap; }
+  .cta-primary{
+    padding:12px 18px; border-radius:999px; border:none; font-weight:800; cursor:pointer;
+    background: linear-gradient(90deg,var(--accent), #6df3d6); color:#021229;
+    box-shadow: 0 12px 36px rgba(122,162,255,0.18);
+    transform: translateZ(0);
+  }
+  .cta-secondary{
+    padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:var(--muted);
+  }
+  .magnet{ display:inline-block; will-change:transform; }
+
+  /* Artwork card (tilt + parallax) */
+  .art-wrap{ display:flex; align-items:center; justify-content:center; }
+  .card-3d{ width:min(86vw,420px); aspect-ratio: 10/13; border-radius:18px; overflow:hidden; position:relative; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12)); box-shadow: 0 18px 50px rgba(2,6,12,0.7); border:1px solid rgba(255,255,255,0.04); transform-style:preserve-3d; }
+  .card-3d img{ width:100%; height:100%; object-fit:cover; display:block; transform:translateZ(60px) scale(1.05); transition:transform .12s linear; }
+  .card-3d .glass{ position:absolute; inset:0; pointer-events:none; background: radial-gradient(600px 200px at var(--mx,50%) var(--my,20%), rgba(255,255,255,0.06), transparent 50%); mix-blend-mode:screen; }
+
+  /* Feature cards */
+  .features{ display:grid; gap:14px; margin-top:22px; grid-template-columns:1fr; }
+  @media(min-width:880px){ .features{ grid-template-columns: repeat(3,1fr); } }
+  .feature{
+    padding:18px; border-radius:14px; background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5); transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s;
+  }
+  .feature:hover{ transform: translateY(-8px) scale(1.01); box-shadow: 0 18px 40px rgba(0,0,0,0.6); }
+  .feature h3{ margin:0 0 8px 0; font-size:16px; }
+  .feature p{ margin:0; color:var(--muted); font-size:14px; }
+
+  /* Footer */
+  footer{ padding:22px 18px; text-align:center; color:var(--muted); font-size:13px; }
+
+  /* Music control */
+  .music-btn{ background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); padding:8px 10px; border-radius:999px; color:var(--fg); cursor:pointer; display:flex; gap:8px; align-items:center; }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <!-- Intro (Tap to Start) -->
+  <div class="intro" id="intro">
+    <div class="card">
+      <h1 id="introTitle">Piximweb</h1>
+      <p>Tap to start — unlock motion & music</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">
+        <button class="start-btn" id="startFull">Start (Music)</button>
+        <button class="start-btn" id="startMuted" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--fg)">Start Muted</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Controls -->
+  <header>
+    <div class="wrap controls">
+      <button class="music-btn" id="musicToggle" aria-pressed="false" title="Play / Pause" style="display:none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:.9"><path d="M5 3v18l14-9L5 3z" fill="currentColor"/></svg>
+        <span id="musicLabel">Play</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Visual background wave (no particles) -->
+  <svg aria-hidden="true" width="100%" height="260" style="position:fixed;left:0;top:-60px;z-index:0;opacity:.08;pointer-events:none" viewBox="0 0 1440 260" preserveAspectRatio="none">
+    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7aa2ff"/><stop offset="1" stop-color="#6df3d6"/></linearGradient></defs>
+    <path d="M0,160 C200,200 400,120 720,160 C1040,200 1240,120 1440,160 L1440,260 L0,260 Z" fill="url(#g)"></path>
+  </svg>
+
+  <!-- Main -->
+  <main>
+    <div class="wrap hero" id="hero">
+      <div>
+        <div class="hmeta">
+          <div class="badge">Piximweb Template</div>
+        </div>
+
+        <h1 class="title" id="title">Minimal, aesthetic landing template</h1>
+        <p class="lead" id="sub">A clean, phone-first landing page with polished animations and an optional music player. Replace text, images, and music to make it yours.</p>
+
+        <div class="ctas">
+          <span class="magnet"><button class="cta-primary" id="primaryCta">Explore</button></span>
+          <button class="cta-secondary" id="secondaryCta">Customize</button>
+        </div>
+
+        <div class="features" id="features">
+          <div class="feature">
+            <h3>Clean Design</h3>
+            <p>A minimal aesthetic layout that highlights your message.</p>
+          </div>
+          <div class="feature">
+            <h3>Mobile-first</h3>
+            <p>Optimized for phones with large tap targets and scroll-snap feel.</p>
+          </div>
+          <div class="feature">
+            <h3>Easy to Customize</h3>
+            <p>Replace images, text & music — everything is grouped and documented.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="art-wrap">
+        <div class="card-3d" id="card3d" aria-hidden="true">
+          <img id="heroImg" src="aot_titan.jpg" alt="Artwork">
+          <div class="glass"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © Piximweb • Replace assets in the project folder to personalize
+  </footer>
+
+  <!-- Audio (replace with your own file named "music.mp3") -->
+  <audio id="bgAudio" loop src="call_your_name.mp3" preload="auto"></audio>
+
+<script>
+/* ---------- Basic behavior & animations ---------- */
+document.addEventListener('DOMContentLoaded', ()=> {
+  const intro = document.getElementById('intro');
+  const startFull = document.getElementById('startFull');
+  const startMuted = document.getElementById('startMuted');
+  const bg = document.getElementById('bgAudio');
+  const musicToggle = document.getElementById('musicToggle');
+  const musicLabel = document.getElementById('musicLabel');
+  const primaryCta = document.getElementById('primaryCta');
+  const card3d = document.getElementById('card3d');
+  const heroImg = document.getElementById('heroImg');
+  const title = document.getElementById('title');
+  const sub = document.getElementById('sub');
+
+  // Small helper
+  function showHeaderControls(){
+    musicToggle.style.display = 'inline-flex';
+  }
+
+  // Tap to Start (with music)
+  startFull.addEventListener('click', async ()=>{
+    try{
+      // Audio must be resumed by user gesture on mobile
+      await bg.play();
+    }catch(e){}
+    intro.style.display = 'none';
+    showHeaderControls();
+    gsapIntro(); // start the entrance animations
+    musicToggle.setAttribute('aria-pressed','true'); musicLabel.textContent = 'Pause';
+  });
+
+  // Tap to Start (muted)
+  startMuted.addEventListener('click', ()=>{
+    intro.style.display = 'none';
+    showHeaderControls();
+    gsapIntro();
+    bg.volume = 0;
+  });
+
+  // Play/pause control
+  musicToggle.addEventListener('click', async ()=>{
+    if(bg.paused){
+      try{ await bg.play(); }catch(e){}
+      musicLabel.textContent = 'Pause';
+      musicToggle.setAttribute('aria-pressed','true');
+    } else {
+      bg.pause();
+      musicLabel.textContent = 'Play';
+      musicToggle.setAttribute('aria-pressed','false');
+    }
+  });
+
+  // GSAP intro animations (polished)
+  function gsapIntro(){
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      // no heavy animation
+      title.style.opacity = 1; sub.style.opacity = 1; return;
+    }
+    // title reveal
+    gsap.fromTo(title, {y:20, opacity:0}, {y:0, opacity:1, duration:0.9, ease:'power3.out'});
+    gsap.fromTo(sub, {y:12, opacity:0}, {y:0, opacity:1, delay:0.12, duration:0.9, ease:'power3.out'});
+    gsap.fromTo('.feature', {y:18, opacity:0}, {y:0, opacity:1, stagger:0.08, duration:0.9, delay:0.15, ease:'power3.out'});
+    // CTA micro pulse
+    gsap.to(primaryCta, { scale:1.03, duration:1.8, ease:'sine.inOut', repeat:-1, yoyo:true, delay:1.2 });
+    // card entrance
+    gsap.fromTo('#card3d', {y:40, opacity:0}, {y:0, opacity:1, duration:1.1, delay:0.2, ease:'elastic.out(1,0.6)'});
+  }
+
+  /* Magnetic CTA effect for pointer move (desktop) */
+  const magnet = document.querySelector('.magnet');
+  if(magnet){
+    magnet.addEventListener('pointermove', (e)=>{
+      const r = magnet.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width/2));
+      const dy = (e.clientY - (r.top + r.height/2));
+      magnet.style.transform = `translate3d(${dx*0.06}px, ${dy*0.06}px, 0)`;
+    });
+    magnet.addEventListener('pointerleave', ()=> magnet.style.transform = '');
+  }
+
+  /* 3D tilt for card (touch-friendly) */
+  function setupTilt(el){
+    let last = {rx:0, ry:0};
+    el.addEventListener('pointermove', (e)=>{
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      const ry = (px - 0.5) * 12;
+      const rx = (py - 0.5) * -10;
+      el.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateZ(0)`;
+      el.style.setProperty('--mx', `${px*100}%`);
+      el.style.setProperty('--my', `${py*100}%`);
+      // parallax image
+      heroImg.style.transform = `translateZ(40px) translate(${(px-0.5)*-14}px, ${(py-0.5)*-14}px) scale(1.04)`;
+      last = {rx, ry};
+    });
+    el.addEventListener('pointerleave', ()=>{
+      el.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      heroImg.style.transform = 'translateZ(0) translate(0,0) scale(1.01)';
+    });
+  }
+  setupTilt(card3d);
+
+  /* Primary CTA scroll to features area */
+  primaryCta.addEventListener('click', ()=>{
+    document.getElementById('features').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  // quick accessibility: stop audio on page hide
+  document.addEventListener('visibilitychange', ()=> {
+    if(document.hidden){ try{ bg.pause(); musicLabel.textContent='Play'; }catch(e){} }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+[
+  {
+    "title": "Web Development (Full Stack)",
+    "desc": "Learn front-end and back-end web development with modern tools and frameworks such as HTML, CSS, JavaScript, React, Node.js, and databases.",
+    "pdf": "pdfs/web-development-fullstack.pdf"
+  },
+  {
+    "title": "Frontend Development (React, Vue, Angular)",
+    "desc": "Build responsive and dynamic user interfaces using popular frontend frameworks like React, Vue, and Angular.",
+    "pdf": "pdfs/frontend-development.pdf"
+  },
+  {
+    "title": "Backend Development (Node.js, Django, Spring)",
+    "desc": "Master server-side programming with technologies like Node.js, Django, and Spring to create robust APIs and services.",
+    "pdf": "pdfs/backend-development.pdf"
+  },
+  {
+    "title": "Mobile App Development (Flutter, React Native)",
+    "desc": "Develop cross-platform mobile applications for iOS and Android using Flutter and React Native frameworks.",
+    "pdf": "pdfs/mobile-app-development.pdf"
+  },
+  {
+    "title": "JavaScript Essentials & Advanced",
+    "desc": "Understand core and advanced JavaScript concepts including ES6+, asynchronous programming, and modern tools.",
+    "pdf": "pdfs/javascript-essentials.pdf"
+  },
+  {
+    "title": "Python Programming",
+    "desc": "Learn Python for automation, scripting, web development, and data science applications.",
+    "pdf": "pdfs/python-programming.pdf"
+  },
+  {
+    "title": "Java Programming",
+    "desc": "Explore Java fundamentals and its applications in Android and enterprise software development.",
+    "pdf": "pdfs/java-programming.pdf"
+  },
+  {
+    "title": "Cloud Computing (AWS, Azure, Google Cloud)",
+    "desc": "Gain skills to deploy and manage applications on cloud platforms like AWS, Microsoft Azure, and Google Cloud.",
+    "pdf": "pdfs/cloud-computing.pdf"
+  },
+  {
+    "title": "DevOps & CI/CD",
+    "desc": "Implement continuous integration and continuous deployment pipelines and automate infrastructure management.",
+    "pdf": "pdfs/devops-ci-cd.pdf"
+  },
+  {
+    "title": "Microservices Architecture",
+    "desc": "Design and build distributed systems using microservices for scalability and maintainability.",
+    "pdf": "pdfs/microservices-architecture.pdf"
+  },
+  {
+    "title": "Blockchain Development & Smart Contracts",
+    "desc": "Develop decentralized applications and write smart contracts on blockchain platforms like Ethereum.",
+    "pdf": "pdfs/blockchain-development.pdf"
+  },
+  {
+    "title": "Artificial Intelligence & Machine Learning",
+    "desc": "Build intelligent systems using machine learning algorithms and AI techniques.",
+    "pdf": "pdfs/ai-machine-learning.pdf"
+  },
+  {
+    "title": "Data Science & Big Data Analytics",
+    "desc": "Analyze large datasets to extract meaningful insights using tools like Python, R, and Hadoop.",
+    "pdf": "pdfs/data-science-bigdata.pdf"
+  },
+  {
+    "title": "Internet of Things (IoT)",
+    "desc": "Create smart connected devices and develop IoT solutions with sensors and embedded systems.",
+    "pdf": "pdfs/iot.pdf"
+  },
+  {
+    "title": "Cybersecurity & Ethical Hacking",
+    "desc": "Protect systems from vulnerabilities by learning ethical hacking and security best practices.",
+    "pdf": "pdfs/cybersecurity-ethical-hacking.pdf"
+  },
+  {
+    "title": "Augmented Reality (AR) & Virtual Reality (VR)",
+    "desc": "Develop immersive AR and VR experiences using Unity, Unreal Engine, and other platforms.",
+    "pdf": "pdfs/ar-vr.pdf"
+  },
+  {
+    "title": "Quantum Computing Basics",
+    "desc": "Understand the fundamentals of quantum computing and its potential applications.",
+    "pdf": "pdfs/quantum-computing.pdf"
+  },
+  {
+    "title": "Robotics & Automation",
+    "desc": "Build and program robots using sensors, actuators, and automation techniques.",
+    "pdf": "pdfs/robotics-automation.pdf"
+  },
+  {
+    "title": "Edge Computing",
+    "desc": "Process data closer to the source to enable low-latency applications and IoT solutions.",
+    "pdf": "pdfs/edge-computing.pdf"
+  },
+  {
+    "title": "5G Networks & Telecommunications",
+    "desc": "Learn about next-generation 5G wireless technology and its applications in communication.",
+    "pdf": "pdfs/5g-networks.pdf"
+  },
+  {
+    "title": "UI/UX Design Principles",
+    "desc": "Design user-friendly interfaces and experiences with usability and accessibility in mind.",
+    "pdf": "pdfs/ui-ux-design.pdf"
+  },
+  {
+    "title": "Graphic Design & Adobe Suite",
+    "desc": "Create stunning visual designs using Photoshop, Illustrator, and other Adobe tools.",
+    "pdf": "pdfs/graphic-design.pdf"
+  },
+  {
+    "title": "Motion Graphics & Animation",
+    "desc": "Animate graphics and produce engaging motion designs for videos and web.",
+    "pdf": "pdfs/motion-graphics.pdf"
+  },
+  {
+    "title": "Video Editing & VFX",
+    "desc": "Edit professional videos and apply visual effects with industry-standard software.",
+    "pdf": "pdfs/video-editing-vfx.pdf"
+  },
+  {
+    "title": "3D Modeling & Rendering (Blender, Maya)",
+    "desc": "Create and render realistic 3D models for games, films, and simulations.",
+    "pdf": "pdfs/3d-modeling-rendering.pdf"
+  },
+  {
+    "title": "Game Development (Unity, Unreal Engine)",
+    "desc": "Build interactive games with popular game engines and programming languages.",
+    "pdf": "pdfs/game-development.pdf"
+  },
+  {
+    "title": "Product Management",
+    "desc": "Learn how to plan, develop, and manage technology products effectively.",
+    "pdf": "pdfs/product-management.pdf"
+  },
+  {
+    "title": "Agile & Scrum Methodologies",
+    "desc": "Implement agile frameworks to improve team productivity and project delivery.",
+    "pdf": "pdfs/agile-scrum.pdf"
+  },
+  {
+    "title": "Digital Marketing & SEO",
+    "desc": "Promote brands online and improve website rankings through SEO and marketing strategies.",
+    "pdf": "pdfs/digital-marketing-seo.pdf"
+  },
+  {
+    "title": "Data Visualization & BI Tools (Power BI, Tableau)",
+    "desc": "Create interactive dashboards and reports using modern BI tools.",
+    "pdf": "pdfs/data-visualization-bi.pdf"
+  },
+  {
+    "title": "Cloud Cost Management",
+    "desc": "Optimize and manage cloud expenses and resource utilization effectively.",
+    "pdf": "pdfs/cloud-cost-management.pdf"
+  },
+  {
+    "title": "Tech Entrepreneurship Basics",
+    "desc": "Understand how to start and grow a successful tech startup.",
+    "pdf": "pdfs/tech-entrepreneurship.pdf"
+  },
+  {
+    "title": "Python for Data Engineering",
+    "desc": "Build data pipelines and ETL processes using Python programming.",
+    "pdf": "pdfs/python-data-engineering.pdf"
+  },
+  {
+    "title": "Natural Language Processing (NLP)",
+    "desc": "Process and analyze human language data to build intelligent systems.",
+    "pdf": "pdfs/nlp.pdf"
+  },
+  {
+    "title": "Full Stack AI Applications",
+    "desc": "Integrate AI models into full-stack applications for real-world use cases.",
+    "pdf": "pdfs/fullstack-ai.pdf"
+  },
+  {
+    "title": "Ethical AI & Responsible Tech",
+    "desc": "Explore ethics and responsibility in AI development and deployment.",
+    "pdf": "pdfs/ethical-ai.pdf"
+  },
+  {
+    "title": "Cloud Native App Development",
+    "desc": "Develop scalable, resilient applications using cloud-native technologies.",
+    "pdf": "pdfs/cloud-native.pdf"
+  },
+  {
+    "title": "Serverless Computing",
+    "desc": "Build applications without managing servers using serverless architectures.",
+    "pdf": "pdfs/serverless-computing.pdf"
+  },
+  {
+    "title": "Containerization with Docker & Kubernetes",
+    "desc": "Package and orchestrate applications with containers for easy deployment.",
+    "pdf": "pdfs/docker-kubernetes.pdf"
+  },
+  {
+    "title": "API Development & Integration",
+    "desc": "Design and integrate APIs to enable communication between software components.",
+    "pdf": "pdfs/api-development.pdf"
+  },
+  {
+    "title": "Digital Twins",
+    "desc": "Create virtual replicas of physical assets for monitoring and simulation.",
+    "pdf": "pdfs/digital-twins.pdf"
+  },
+  {
+    "title": "Metaverse Development",
+    "desc": "Build immersive virtual environments and experiences in the metaverse.",
+    "pdf": "pdfs/metaverse-development.pdf"
+  },
+  {
+    "title": "Sustainability & Green Computing",
+    "desc": "Implement eco-friendly computing practices to reduce environmental impact.",
+    "pdf": "pdfs/sustainability-green-computing.pdf"
+  },
+  {
+    "title": "Human-Computer Interaction",
+    "desc": "Study and design effective interactions between humans and computers.",
+    "pdf": "pdfs/human-computer-interaction.pdf"
+  },
+  {
+    "title": "Edge AI",
+    "desc": "Deploy AI algorithms on edge devices for real-time data processing.",
+    "pdf": "pdfs/edge-ai.pdf"
+  }
+]

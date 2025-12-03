@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Her</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="final-page">
+
+  <div class="container">
+
+    <div class="line" id="met-line"></div>
+    <div class="line" id="bday-line"></div>
+    <div class="line" id="days-line"></div>
+
+    <div class="letter-box">
+      <h3>💌 Love Letter</h3>
+      <p id="love-letter"></p>
+    </div>
+
+    <div class="last-line fade-in">
+      Don’t lose her in any way. Study hard for her and lead. ❤️
+    </div>
+
+    <a href="index.html" class="back-btn">← Back</a>
+  </div>
+
+  <!-- 🎵 Background Music -->
+  <audio id="final-music" autoplay loop>
+    <source src="mingle.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Ensure music plays after user click (for browser restrictions) -->
+  <script>
+    window.addEventListener('click', () => {
+      document.getElementById('final-music').play();
+    });
+
+    const metDateStr = localStorage.getItem('metDate');
+    const bdayStr = localStorage.getItem('bday');
+
+    const metDate = new Date(metDateStr);
+    const today = new Date();
+    const diffTime = today - metDate;
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+    document.getElementById('met-line').textContent = `The day I met her: ${metDateStr}`;
+    document.getElementById('bday-line').textContent = `Her birthday is: ${bdayStr}`;
+    document.getElementById('days-line').textContent = `I’ve loved her for ${diffDays} days ❤️`;
+
+    document.getElementById('love-letter').textContent =
+      `From the moment I met you, something changed. Not just in my life, but in my heart.
+      Every little smile of yours adds a meaning to my day. If I ever succeed in life, it’s because you became my reason. 
+      No words are enough to define what you are to me. You're not just love, you're peace, you're purpose.`;
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mingle Details</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="mingle-page">
+
+  <div class="container">
+
+    <h2 class="fade-in">Fill with Love ❤️</h2>
+
+    <form id="love-form">
+      <label>1. When did you meet her?</label>
+      <input type="date" id="met-date" required />
+
+      <label>2. Her Birthday?</label>
+      <input type="date" id="bday" required />
+
+      <label>3. Want a love letter?</label>
+      <button type="button" id="yes-btn">Yes 💌</button>
+
+      <button type="submit" class="finish-btn">Finish →</button>
+    </form>
+
+    <a href="index.html" class="back-btn">← Back</a>
+
+  </div>
+
+  <script>
+    document.getElementById('love-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const metDate = document.getElementById('met-date').value;
+      const bday = document.getElementById('bday').value;
+
+      localStorage.setItem('metDate', metDate);
+      localStorage.setItem('bday', bday);
+
+      window.location.href = 'final.html';
+    });
+
+    document.getElementById('yes-btn').addEventListener('click', () => {
+      alert('Letter will be added in next step ❤️');
+    });
+  </script>
+
+</body>
+</html>

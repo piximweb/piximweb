@@ -1,0 +1,17 @@
+[
+{
+    "title": "Single or Mingle",
+    "desc": "Fun motivational interactive project with music and animations",
+    "demo": "frontend-projects/single-mingle/index.html"
+  },
+  {
+    "title": "particle",
+    "desc": "Fun motivational interactive project with music and animations",
+    "demo": "frontend-projects/particle/particle.html"
+  },
+ {
+    "title": "landing page",
+    "desc": "landing page for evryone",
+    "demo": "frontend-projects/landing page/index.html"
+  }
+]
